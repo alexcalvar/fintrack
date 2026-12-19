@@ -1,7 +1,15 @@
 package com.fintrack.domain.repository;
 
-import com.fintrack.domain.model.Transaction;
-import org.springframework.data.jpa.repository.JpaRepository;
+import com.fintrack.domain.model.transaction.Transaction;
+import com.fintrack.domain.query.PageQuery;
+import com.fintrack.domain.query.PageResult;
+import com.fintrack.domain.query.TransactionFilter;
 
-public interface TransactionRepository extends JpaRepository<Transaction, Long> {
+import java.util.Optional;
+
+public interface TransactionRepository {
+
+    PageResult<Transaction> findAll(TransactionFilter filter, PageQuery pageQuery);
+
+    Optional<Transaction> findById(Long id);
 }
