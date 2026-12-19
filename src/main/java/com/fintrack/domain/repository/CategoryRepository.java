@@ -1,6 +1,6 @@
 package com.fintrack.domain.repository;
 
-import com.fintrack.domain.model.Category;
+import com.fintrack.domain.model.category.Category;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;
