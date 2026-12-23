@@ -34,4 +34,9 @@ public class TransactionRepositoryAdapter implements TransactionRepository {
     public Optional<Transaction> findById(Long id) {
         return jpaRepository.findWithDetailsById(id);
     }
+
+    @Override
+    public Transaction save(Transaction transaction) {
+        return jpaRepository.save(transaction);
+    }
 }
