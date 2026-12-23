@@ -16,13 +16,24 @@ Java 21 · Spring Boot 4.1 · Spring Data JPA · MySQL 8 · Flyway · SpringDoc 
    ```
    mvnw spring-boot:run
    ```
-3. Swagger UI: http://localhost:8080/swagger-ui/index.html
+3. Swagger UI: http://localhost:8080/fintrack/swagger-ui/index.html
 
 ## Endpoints
 | Método | Ruta | Descripción |
 |---|---|---|
-| GET | `/transactions` | Listado paginado. Filtros opcionales: `type`, `category`, `month` (yyyy-MM), `startDate`, `endDate`, `page`, `size` |
-| GET | `/transactions/{id}` | Detalle de una transacción |
+| GET | `/fintrack/api/v1/transactions` | Listado paginado. Filtros opcionales: `type`, `category`, `month` (yyyy-MM), `startDate`, `endDate`, `page`, `size` |
+| GET | `/fintrack/api/v1/transactions/{id}` | Detalle de una transacción |
+| POST | `/fintrack/api/v1/transactions` | Alta manual (201 + `Location`) |
+| GET | `/fintrack/api/v1/categories` | Categorías, ordenadas por nombre |
+
+Ejemplo de alta (`categoryId` es opcional; el `id` sale de `GET /fintrack/api/v1/categories`):
+```
+curl -i -X POST http://localhost:8080/fintrack/api/v1/transactions -H 'Content-Type: application/json' \
+  -d '{"date":"2026-12-22","amount":12.50,"description":"Cine","type":"EXPENSE","categoryId":3}'
+```
+
+## CORS
+La API admite llamadas del navegador desde `http://localhost:5173`. Para otros orígenes, cambia `app.cors.allowed-origins`.
 
 ## Tests
 ```

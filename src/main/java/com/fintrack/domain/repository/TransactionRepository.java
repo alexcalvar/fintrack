@@ -12,4 +12,6 @@ public interface TransactionRepository {
     PageResult<Transaction> findAll(TransactionFilter filter, PageQuery pageQuery);
 
     Optional<Transaction> findById(Long id);
-}
+
+    Transaction save(Transaction transaction);
+}
